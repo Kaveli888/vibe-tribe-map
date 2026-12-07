@@ -38,3 +38,7 @@ Choose **Avatar** to set a name, skin tone, outfit color, hairstyle, outfit, and
 Run `npm test` to repeat the checks for map-to-street coordinates, cross-city walking routes, collision clearance, plot and rail alignment, and room publication. The server tests use temporary SQLite databases and separate member sessions.
 
 The original 2.5D neighborhood artwork, workshop illustration, storefront textures, street sprites, and city panoramas were generated for this project using ImageGen. The city uses Three.js (MIT). MCP uses the official TypeScript SDK. Dependency versions and licenses are included in the npm lockfile and installed packages.
+
+## License
+
+The code and this project's own artwork are released under the [MIT License](LICENSE). Featured creators' names, channel avatars, logos and profile content belong to their owners and are not covered by it.
