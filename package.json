@@ -1,0 +1,1 @@
+{"name":"vibe-tribe-map","private":true,"type":"module","scripts":{"start":"node server.js","test":"node --test flow.test.js eligibility.test.js overview-collision.test.js member-lots.test.js square.test.js neighborhood.test.js"},"engines":{"node":">=22.13"},"dependencies":{"@modelcontextprotocol/sdk":"^1.32.2","express":"^5.3.0","three":"^0.187.0","zod":"^4.6.7"}}

@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Vibe City · Vibe Tribe</title><link rel="stylesheet" href="city.css"><link rel="stylesheet" href="/assets/overview-room.css"><script type="module" src="city.js"></script><link rel="stylesheet" href="/assets/plaza-map.css"></head><body>
+<section id="view" tabindex="0" aria-label="Neighborhood explorer. Walk with arrow keys or WASD, or select a place on the ground."><canvas id="plaza-world" hidden aria-label="Playable plaza. Drag to look around."></canvas><div id="stage"><div id="member-terrace" hidden></div><svg id="walk-route" viewBox="0 0 1536 1024" aria-hidden="true" hidden><path/><ellipse rx="14" ry="7"/></svg><a class="globe-entry" href="/city.html?view=street" aria-label="Enter Street Walk at the globe"><span>Enter Street Walk</span></a><div id="shadow"></div><div id="traveler" aria-label="Your avatar"><canvas id="character"></canvas></div></div></section>
+<div id="scene-loading" role="status" hidden>Loading the city…</div><img id="painted-comparison" src="/assets/vibe-tribe-city-atlas.webp" alt="Original painted city map" hidden><nav id="map-doorways" aria-label="City map destinations" hidden></nav><header class="city-header">
+  <a href="/" class="wordmark" aria-label="Vibe Tribe city atlas"><i aria-hidden="true">V</i><img class="street-mark" src="/assets/vibe-tribe-mark.png" width="42" height="31" alt=""><span>Vibe Tribe</span></a>
+  <a class="city-atlas-link" href="/">City atlas <span aria-hidden="true">↗</span></a>
+  <a class="city-join-link" href="/registration">Registration Hall <span aria-hidden="true">↗</span></a>
+  <button id="street-explore" type="button" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m15.7 8.3-2.1 5.3-5.3 2.1 2.1-5.3z"/></svg> Explore</button>
+</header>
+<div class="route-tools"><label id="walk-picker">Walk to <select id="walk-destination" aria-label="Walking destination"><option value="">Choose a building</option></select></label><button id="cancel-walk" hidden>Stop walking</button><button id="journey">Walk to Tommy’s studio →</button><button id="camera-view" hidden>Plaza view</button><button id="overview" type="button" aria-label="Address map" hidden>Addresses</button><button id="compare-painting" type="button" aria-pressed="false" hidden>Compare painting</button></div>
+<button id="street-locator" type="button" aria-label="Open the address map at your position" hidden>
+  <svg viewBox="-54 -30 108 60" aria-hidden="true" focusable="false"></svg>
+  <span class="locator-north" aria-hidden="true">N</span>
+  <span class="locator-caption"><span>Address map</span><span class="locator-bearing"></span></span>
+</button>
+<div id="street-lens" role="group" aria-label="Camera zoom" hidden><button id="street-zoom-in" type="button" aria-label="Zoom the camera in">+</button><button id="street-zoom-out" type="button" aria-label="Zoom the camera out">−</button></div>
+<div class="city-hud">
+  <section class="city-place" aria-label="Current location">
+    <div class="city-place-row">
+      <span class="city-place-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <div class="city-place-copy"><h1 id="place">Vibe City</h1><p id="place-detail">Explore the city and discover its creators.</p></div>
+      <button id="portals" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>Find a place</span></button>
+      <button id="places-toggle" type="button" aria-expanded="true" aria-controls="featured-places" aria-label="Venue shortcuts"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></button>
+    </div>
+    <div id="featured-places" class="city-shortcuts" aria-label="Community venues"></div>
+    <div class="place-actions"><button id="step-inside" type="button" hidden>Step inside <span aria-hidden="true">→</span></button><a id="visit" hidden></a></div>
+  </section>
+  <nav class="city-dock" aria-label="City controls">
+  <button id="city-map" aria-label="City map" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg><span>Map</span></button>
+  <button id="walk" aria-label="Street Walk" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="13" cy="4" r="2"/><path d="m7 21 3-6 2-7-4 3-2 4m6-4 3 3 4 1m-9 0 6 3 1 3"/></svg><span>Walk</span></button>
+  <button id="fly" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 11 18-8-8 18-2.5-7.5L3 11Zm7.5 2.5L21 3"/></svg><span>Fly</span></button>
+  <button id="transit-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M8 18l-2 3m10-3 2 3M9 15h.01M15 15h.01"/></svg><span>Transit</span></button>
+  <button id="news-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg><span>News</span></button>
+  <button id="avatar-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg><span>Avatar</span></button>
+  </nav>
+</div>
+<button id="wall-back" hidden>← Return to Street Walk</button>
+<div class="map-controls" hidden aria-label="Map controls"><button id="map-zoom-in" aria-label="Zoom in">+</button><button id="map-zoom-out" aria-label="Zoom out">−</button><button id="map-fit" aria-label="Fit whole city" title="Fit whole city">⛶</button><button id="map-reset" aria-label="Center on the globe">◎</button></div>
+<div class="vertical" hidden><span id="height" aria-label="Altitude"></span><button id="rise" aria-label="Ascend">↑</button><button id="fall" aria-label="Descend">↓</button></div>
+<div id="stick" aria-label="Movement joystick"><i></i></div>
+<div class="help" id="help">WASD or click to walk · Drag to pan · Scroll to zoom</div><output id="status" aria-live="polite"></output>
+<dialog id="transit"><div class="dialog-top"><small>CITY TRANSIT</small><button class="dismiss" aria-label="Close transit">×</button></div><h2>Ride through the city</h2><form id="transit-form"><label>Vehicle<select id="ride-kind"><option value="hover">Hover Segway</option><option value="rail">Elevated rail</option></select></label><label>Destination<select id="ride-destination"></select></label><button class="primary">Board</button></form></dialog>
+<dialog id="news"><div class="dialog-top"><small>GLOBE PLAZA</small><button class="dismiss" aria-label="Close news">×</button></div><h2>Tribe News</h2><div id="city-news" aria-live="polite"></div><p><a href="/feed">Community feed ↗</a></p></dialog>
+<dialog id="travel" aria-labelledby="travel-title"><div class="dialog-top"><small>VIBE CITY</small><button class="dismiss" aria-label="Close destinations">×</button></div><h2 id="travel-title">Find a place</h2><div id="explore-controls"></div><div id="street-actions" hidden></div><label>Building, venue, or creator<input id="stop-search" type="search" placeholder="Search by name or @handle"></label><div id="stops"></div><p id="stops-empty" hidden>No places match your search.</p></dialog>
+<dialog id="editor"><div class="dialog-top"><small>CITY PASS</small><button class="dismiss" aria-label="Close avatar editor">×</button></div><h2>Your avatar</h2><div id="avatar-preview"></div><form id="avatar-form"><label>Display name<input id="player-name" maxlength="24" required></label><label>Outfit color<input id="jacket" type="color"></label><label>Skin tone<select id="skin"><option value="#c6845a">Bronze</option><option value="#72452e">Deep brown</option><option value="#eab894">Sand</option><option value="#a96849">Copper</option></select></label><label>Hairstyle<select id="hair-style"><option value="short">Short</option><option value="swept">Swept</option><option value="curls">Curls</option><option value="bob">Bob</option><option value="puffs">Puffs</option><option value="high">High</option></select></label><label>Outfit<select id="outfit"><option value="jacket">Jacket</option><option value="tee">T-shirt</option><option value="dress">Dress</option><option value="hoodie">Hoodie</option></select></label><label>Accessory<select id="gear"><option value="headphones">Headphones</option><option value="visor">Flight visor</option><option value="none">No accessory</option></select></label><button class="primary">Save avatar</button></form></dialog>
+</body></html>

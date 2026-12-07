@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registration Hall · Vibe Tribe</title><link rel="stylesheet" href="/assets/squares.css"><link rel="stylesheet" href="/assets/registration.css"><script type="module" src="/assets/registration.js"></script></head>
+<body><header><a class="brand" href="/">Vibe Tribe</a><nav><a href="/city.html?view=street">Street Walk</a><a href="/feed">Community</a></nav></header>
+<main class="registration"><section class="hall-intro"><h1>Registration Hall</h1><p>Claim a place in the city. Build your storefront and send it in for review.</p><p id="chosen"></p><a href="/city.html?view=street">Explore the plaza ↗</a></section>
+<section class="hall-form"><form id="account"><h2>Builder account</h2><label>Neighborhood handle<input name="handle" required pattern="[A-Za-z0-9_]{2,24}" maxlength="24" autocomplete="username"></label>
+<label>Passphrase<input name="passphrase" type="password" required minlength="10" maxlength="128" autocomplete="current-password"></label>
+<div class="visitor-actions"><button class="primary" value="sign-in">Sign in</button><button value="create">Create account</button></div></form>
+<p id="registration-status" role="status"></p>
+<div id="account-actions" class="visitor-actions" hidden><a class="quiet" id="explore" href="/city.html?view=street&arrival=1">Walk out from the globe ↗</a><a class="quiet" id="build" href="/square">Claim a plot ↗</a><a class="quiet" href="/workspace.html">Room workspace ↗</a><button id="sign-out" type="button">Sign out</button></div>
+</section></main></body></html>

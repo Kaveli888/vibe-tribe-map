@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibe coding feed · Vibe Tribe</title><link rel="stylesheet" href="/assets/feed.css"><script defer src="/assets/feed.js"></script></head>
+<body><header><nav><a href="/">Vibe Tribe</a><a href="/">World map</a><a href="/workspace.html">My studio</a></nav></header>
+<main><h1>Vibe coding feed</h1><p>Share what you’re building with AI, ask a coding question, or reply to another builder.</p>
+<form id="join" hidden><label for="handle">Choose a public creator handle</label><div class="row"><input id="handle" placeholder="your_name" required pattern="[A-Za-z0-9_]{2,24}" minlength="2" maxlength="24" autocomplete="off"><button>Join the feed</button></div><small>Use 2–24 letters, numbers, or underscores. Your handle stays with this browser’s member session.</small></form>
+<form id="compose" hidden><label for="update">What are you building?</label><textarea id="update" required maxlength="1200" rows="3"></textarea><div class="row"><small id="identity"></small><button>Post update</button></div></form>
+<div class="filters" aria-label="Feed view"><button id="everyone" aria-pressed="true">Everyone</button><button id="following" aria-pressed="false">Following</button><button id="refresh">Refresh</button></div>
+<p id="status" role="status"></p><details id="arena-results" hidden><summary>Community vote results</summary><ol id="rankings"></ol></details><section aria-label="Build updates" id="updates"></section><button id="older" hidden>Older updates</button></main></body></html>

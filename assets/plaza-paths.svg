@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" aria-hidden="true">
+<defs><pattern id="pavers" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="14" height="14" fill="#f5e8d1"/><path d="M0 0H14V14" fill="none" stroke="#d8caae" stroke-width="1"/></pattern></defs>
+<g fill="none" stroke-linecap="round"><path d="M500 258 V365 Q500 402 456 425 L220 542 M500 365 Q500 402 544 425 L780 542" stroke="#c5bba8" stroke-width="68"/><path d="M500 258 V365 Q500 402 456 425 L220 542 M500 365 Q500 402 544 425 L780 542" stroke="url(#pavers)" stroke-width="64"/><path d="M500 258 V365" stroke="#e5ad49" stroke-width="16"/><path d="M495 363 Q495 396 453 416 L220 535" stroke="#e57882" stroke-width="16"/><path d="M505 363 Q505 396 547 416 L780 535" stroke="#57b7a9" stroke-width="16"/></g><circle cx="500" cy="363" r="17" fill="#ffefc1" stroke="#cc9a40" stroke-width="4"/>
+</svg>
