@@ -20,12 +20,38 @@ In Street Walk, **Transit** boards a hover Segway or the elevated rail loop. Rai
 ## Create and publish a room
 
 1. Open **Room workspace → My studio**, sign in or create a creator account, and activate the simulated $10 listing once. The same handle and passphrase restore its status in other browsers connected to this local instance. No payment is collected. Generate and copy a member key. Replacing the key revokes its predecessor.
-2. Connect a compatible MCP client to the displayed server URL using the key as a bearer token. The workspace shows the Codex CLI command. Ask the agent to call `get_room_template`, `create_room_draft`, and `list_my_rooms`.
+2. Connect a compatible MCP client to the displayed server URL using the key as a bearer token. The workspace shows the commands for Claude Code, Codex CLI and Gemini CLI. Ask the agent to call `get_room_template`, `create_room_draft`, and `list_my_rooms`.
 3. Alternatively, use the same key for `GET /api/agent/template` and `POST /api/agent/rooms`. The workspace shows a complete example. Supply a unique `request_id`, business name, category (`type`), owner, story, featured work, and HTTP or HTTPS URL. Reuse a request ID only when retrying the same submission.
 4. For the artwork route, connect using MCP or the API key, download the unlocked room brief, and upload a transparent PNG with the profile in the workspace. This creates a private draft with its own room art.
 5. Preview drafts under **My rooms**. In **Admin review**, use the local key in `.room-data/admin.key` (or the configured hosted admin key). Choose **Approve and publish** to add a room and its public profile. Only the owner and admin can view unpublished artwork.
 
 By default, private workspace, API and MCP endpoints accept connections only from the host computer. For a hosted HTTPS deployment, set `VIBE_PUBLIC_ORIGIN` to the exact public origin (for example, `https://example.com`) and set a strong `VIBE_ADMIN_KEY` of at least 24 characters. Give the admin key to judges through a secure channel. Set `VIBE_DATA` to a persistent, private writable directory: it contains the SQLite database and room artwork, and must survive restarts and redeployments. Do not put it under a static host. The service requires Node.js 22.13 or newer and a host capable of running a persistent Node server; `PORT` and `VIBE_BIND` configure the listener. Member sessions last 30 days and admin sessions last eight hours.
+
+## Deploy on BREEZEDEPLOY
+
+BREEZEDEPLOY builds the repository with Nixpacks. `nixpacks.toml` selects Node 22 and starts `server.js`. The `Dockerfile` is for hosts that run a Docker image instead.
+
+1. In the [BREEZEDEPLOY panel](https://panel.breezedeploy.dev), activate your DollarVibeClub hackathon code and create an API key.
+2. Add the BREEZEDEPLOY MCP server to your agent. In Claude Code:
+
+   ```
+   claude mcp add breezedeploy --env CONTROL_PLANE_API_KEY=hk_your_key -- npx -y breezedeploy-mcp
+   ```
+
+3. Ask the agent to deploy `https://github.com/Kaveli888/vibe-tribe-map` from Git. Deploying from Git rather than the local folder keeps `.room-data/` (the local admin key and database) and `node_modules/` out of the build.
+4. Note the app's address, for example `https://vibe-tribe.apps.breezedeploy.dev`. Set these secrets, then redeploy:
+   - `VIBE_PUBLIC_ORIGIN`: the app's exact HTTPS origin, with no trailing slash.
+   - `VIBE_ADMIN_KEY`: a random key of at least 24 characters, for example from `openssl rand -hex 24`.
+
+   Without `VIBE_PUBLIC_ORIGIN`, the map works but the workspace, MCP server and API refuse every connection from outside the server. With it set, the server will not start without `VIBE_ADMIN_KEY`.
+5. Open the map, then **Room workspace**. The MCP server URL shown there should be `https://<your app>/mcp`.
+
+The SQLite database and uploaded room art are stored in `VIBE_DATA` (by default `.room-data` in the app folder). BREEZEDEPLOY does not document persistent disks, so a redeploy may reset member accounts, drafts and votes. The ten demo rooms are seeded again on every start. Avoid redeploying while judges are testing.
+
+### Access for Tommy and the judges
+
+- **Member access:** each judge creates a creator account in **Room workspace → My studio** or at Registration Hall, activates the simulated $10 listing and generates a member key for their MCP agent or API calls.
+- **Admin access:** send `VIBE_ADMIN_KEY` to Tommy and the judges privately, never in the repository or a public channel. They enter it in **Room workspace → Admin review**.
 
 ## Explore
 
@@ -37,7 +63,7 @@ Choose **Avatar** to set a name, skin tone, outfit color, hairstyle, outfit, and
 
 Run `npm test` to repeat the checks for map-to-street coordinates, cross-city walking routes, collision clearance, plot and rail alignment, and room publication. The server tests use temporary SQLite databases and separate member sessions.
 
-The original 2.5D neighborhood artwork, workshop illustration, storefront textures, street sprites, and city panoramas were generated for this project using ImageGen. The city uses Three.js (MIT). MCP uses the official TypeScript SDK. Dependency versions and licenses are included in the npm lockfile and installed packages.
+The original 2.5D neighborhood artwork, workshop illustration, storefront textures, street sprites, and city panoramas were generated for this project using ImageGen. The city uses Three.js (MIT). MCP uses the official TypeScript SDK. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists all reused material with its source and licence, and includes the licence text of every installed dependency.
 
 ## License
 

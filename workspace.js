@@ -173,6 +173,8 @@ async function switchTab(toAdmin){
 $('endpoint').value=location.origin+'/mcp';
 $('api-endpoint').value=location.origin+'/api/agent/rooms';
 $('command').textContent='codex mcp add vibe-tribe --url '+$('endpoint').value+' --bearer-token-env-var VIBE_TRIBE_TOKEN';
+$('command-claude').textContent='claude mcp add --transport http vibe-tribe '+$('endpoint').value+' --header "Authorization: Bearer $VIBE_TRIBE_TOKEN"';
+$('command-gemini').textContent='gemini mcp add --transport http vibe-tribe '+$('endpoint').value+' --header "Authorization: Bearer $VIBE_TRIBE_TOKEN"';
 $('api-example').textContent='curl -X POST '+$('api-endpoint').value+' \\\n  -H "Authorization: Bearer $VIBE_TRIBE_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '+JSON.stringify(JSON.stringify({request_id:'unique-request-id',name:'My Studio',type:'Creative studio',owner:'Alex',creatorHandle:'@alex',story:'We make useful things.',work:'Explore our latest project.',url:'https://example.com',links:['https://github.com/example']}));
 $('join').onclick=async()=>{
   if(!accountHandle||savingListing)return;
