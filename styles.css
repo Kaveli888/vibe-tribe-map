@@ -36,7 +36,7 @@ dialog{width:min(1050px,95vw);max-height:90dvh;color:var(--ink);border:1px solid
 .plot-directory h3{margin:15px 0 8px}
 .plot-directory-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .plot-directory-grid button{border-radius:8px;min-height:44px;background:#edf0ed;border:1px solid #d7ded8;font-weight:650}
-.plot-directory-grid [data-state=available]{background:#d6f0e6;border-color:#8ac4b5;color:#174d43}
+.plot-directory-grid [data-state=open]{background:#d6f0e6;border-color:#8ac4b5;color:#174d43}
 .plot-directory-grid [data-state=reserved]{background:#f6ead7;border-color:#dfc7a4;color:#6b512e}
 .plot-directory-grid [data-state=built]{background:#dee7f4;border-color:#a4b6d1;color:#324b70}
 .plot-directory-grid [aria-pressed=true]{background:#264d58;color:white;border-color:#264d58}

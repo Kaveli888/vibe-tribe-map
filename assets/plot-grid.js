@@ -34,6 +34,15 @@ export function plotPoint(slot){
   return {x:x*radius,z:z*radius};
 }
 
+// Each city address owns one square on the neighborhood map. The inner ring is the
+// 6 × 6 ring of squares around the 2 × 2 plaza and the outer ring sits one ring further
+// out, in the same perimeter order as the city, so a plot faces the same way in both views.
+export function plotTile(slot){
+  if(!Number.isInteger(slot)||slot<1||slot>plotCount)return null;
+  const [u,v]=perimeter[(slot-1)%20],half=slot<=20?2.5:3.5;
+  return {x:Math.round(u*half-.5)+1,y:Math.round(v*half-.5)+1};
+}
+
 export function plotLabel(slot){return slot===0?'Legacy plot':(slot<=20?'I':'O')+String(slot<=20?slot:slot-20).padStart(2,'0')}
 
 // The painting is a square oblique projection. These observations describe the

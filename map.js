@@ -47,7 +47,10 @@ function openOnMap(room){
   keepCameraFor=room.id;
   go('inside/'+room.id);
 }
-const growth=createGrowthMap(el('growth-map'),openOnMap);
+const growth=createGrowthMap(el('growth-map'),openOnMap,slot=>{
+  selectedPlot=slot;renderSelectedPlot();
+  if(!plotDialog.open)plotDialog.showModal();
+});
 const directoryDialog=el('room-directory');
 el('open-directory').onclick=()=>directoryDialog.showModal();
 el('close-directory').onclick=()=>directoryDialog.close();
@@ -155,7 +158,9 @@ function renderSelectedPlot(){
   if(selectedPlot===null)return;
   const room=buildingsByPlot.get(selectedPlot),plot=availablePlots.get(selectedPlot);
   el('plot-selection').hidden=false;
-  el('plot-selected').textContent=plotLabel(selectedPlot)+' · '+(room?.name??plotState(plot,false));
+  const state=plotState(plot,false);
+  el('plot-selected').textContent=plotLabel(selectedPlot)+' · '+(room?.name??state)
+    +(!room&&plot?.available?' · the same square on the neighborhood map and in the city':'');
   el('walk-plot').href='/city.html?view=street&plot='+selectedPlot;
   const link=el('open-plot');
   link.hidden=!room&&!plot?.available;
@@ -170,8 +175,9 @@ function updatePlotFinder(plots,listedRooms){
     button.dataset.state=state.toLowerCase();
     button.setAttribute('aria-label','Plot '+plotLabel(slot)+' · '+state);
   }
-  const count=plots.filter(plot=>plot.available).length;
-  el('plot-summary').textContent=count+' of '+plotCount+' available';
+  const free=plots.filter(plot=>plot.available).length;
+  el('plot-summary').textContent=free+' of '+plotCount+' plots open. Claim any open square: it is your spot on the neighborhood map and in the 3D city.';
+  growth.spots(plots,new Set(buildingsByPlot.keys()));
   if(selectedPlot!==null)renderSelectedPlot();
 }
 const renderPlots=mountPlotGrid(el('member-terrace'),bounds);
@@ -274,6 +280,9 @@ el('close-plots').onclick=()=>plotDialog.close();
 el('show-plot').onclick=()=>{
   if(selectedPlot===null)return;
   plotDialog.close();
+  const room=buildingsByPlot.get(selectedPlot);
+  const square=mapView==='growth'&&(room?growth.sites.get(room.id):growth.spotSite(selectedPlot));
+  if(square){focusMap({left:square.left-180,top:square.top-180,width:square.width+360,height:square.height+360});return}
   setView('addresses');
   const site=atlasPlot(selectedPlot);
   focusMap({left:site.left-190,top:site.top-190,width:site.width+380,height:site.height+380});

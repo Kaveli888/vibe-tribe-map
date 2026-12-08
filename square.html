@@ -3,7 +3,7 @@
 <main><div class="heading"><div><small>Vibe Tribe / Member squares</small><h1 id="title">My square</h1><p id="intro">Design your storefront and the room visitors discover inside.</p></div><a class="quiet" id="street" hidden>Visit in Street Walk ↗</a></div>
 <p id="notice" role="status"></p>
 <section id="editor" hidden><form id="design"><div class="layout"><div class="controls">
-<h2>Your plot</h2><label id="plot-picker">Map address<select id="plot" required></select></label><p id="plot-address" class="hint" hidden></p>
+<h2>Your plot</h2><div id="plot-picker"><label>Map address<select id="plot" required></select></label><p class="hint">One square: the same spot on the neighborhood map and in the 3D city. <a href="/">See the open squares</a></p></div><p id="plot-address" class="hint" hidden></p>
 <h2>Building</h2><label>Exterior<select name="buildMode"><option value="custom">Design a building</option><option value="starter">Use a starter storefront</option></select></label>
 <div id="building-controls"><div class="pair"><label>Shape<select name="shape"></select></label><label>Floors<input name="floors" type="number" min="1" step="1" required></label></div><label>Facade color<input name="color" type="color"></label></div>
 <h2>Public profile</h2><p class="hint">Visitors can read this at your door, even when your room is invitation only.</p><label id="handle-label">Neighborhood handle<input name="handle" pattern="[A-Za-z0-9_]{2,24}" required maxlength="24" placeholder="yourname" autocomplete="off"></label>

@@ -5,6 +5,7 @@ import {once} from 'node:events';
 import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
+import {plotTile} from './assets/plot-grid.js';
 
 test('a member keeps one square across edits and only eligible visitors receive its interior',async()=>{
   const dir=await mkdtemp(join(tmpdir(),'vibe-squares-'));
@@ -16,11 +17,15 @@ test('a member keeps one square across edits and only eligible visitors receive 
       const session=await call('member/start','','POST',{}),cookie=session.headers.get('set-cookie').split(';')[0];
       assert.equal((await call('member/feed/join',cookie,'POST',{handle})).status,201);return cookie;
     }
-    const owner=await joinFeed('owner'),visitor=await joinFeed('visitor');
+    const owner=await joinFeed('owner'),visitor=await joinFeed('visitor'),corner=await joinFeed('corner');
     const d={business:'Ruby',sign:'business',storefront:'skylight-gallery',interior:'studio',access:'invited',description:'A studio',website:'',invites:[],overviewCode:'Storefront',streetCode:'Private interior'};
     const save=async()=>{const response=await call('member/square',owner,'PUT',d);assert.ok(response.ok);return response.json()};
     const initial=await (await call('plots')).json();
-    assert.ok(initial.find(p=>p.slot===7).available);
+    assert.deepEqual(initial.find(p=>p.slot===1),{slot:1,available:true});
+    // Any free address can be claimed, even a corner square that touches no room yet.
+    const cornerClaim=await call('member/square',corner,'PUT',{...d,plot:1});
+    assert.equal(cornerClaim.status,200);assert.equal((await cornerClaim.json()).plot,1);
+    assert.equal((await call('member/square',owner,'PUT',{...d,plot:1})).status,409);
     const building={shape:'setback',floors:18,color:'#38647b'};
     const [first,competing]=await Promise.all([
       call('member/square',owner,'PUT',{...d,plot:7,building}),
@@ -54,7 +59,9 @@ test('a member keeps one square across edits and only eligible visitors receive 
     const key=(await readFile(join(dir,'admin.key'),'utf8')).trim();
     const admin=(await call('admin/login','','POST',{key})).headers.get('set-cookie').split(';')[0];
     const approved=await (await call('admin/approve/'+id,admin,'POST',{})).json();
-    assert.equal(approved.slot,winner===owner?7:1);
+    assert.equal(approved.slot,winner===owner?7:3);
+    const placed=(await (await call('neighborhood')).json()).tiles.find(tile=>tile.room===id);
+    assert.deepEqual(placed,{room:id,...plotTile(approved.slot)});
     if(winner===owner)assert.deepEqual(approved.building,building);
     const publicDoor=await (await door('')).json();
     assert.deepEqual(publicDoor.profile,profile);assert.deepEqual(publicDoor.media,media);

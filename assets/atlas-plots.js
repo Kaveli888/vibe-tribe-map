@@ -4,7 +4,7 @@ import {atlasLandscape} from './atlas-landscape.js';
 import {venueArchitecture} from './district-landscape.js';
 import {railPoint} from './district-transit.js';
 
-export const plotState=(plot,built)=>built?'Built':plot?.available?'Available':plot?'Reserved':'Checking';
+export const plotState=(plot,built)=>built?'Built':plot?.available?'Open':plot?'Reserved':'Checking';
 export const venueStreetLink=id=>'/city.html?view=street&room='+encodeURIComponent(id);
 
 export function mountPlotGrid(terrace,bounds) {

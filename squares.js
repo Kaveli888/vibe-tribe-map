@@ -131,10 +131,12 @@ export function registerSquares(app,db,session,plots,tiles) {
       const review=existing&&pending.get(id);
       const currentDesign=review?{...prior,...JSON.parse(review.design)}:prior;
       const held=row?.slot??plots.claimFor(id);
-      const address=held??plots.reserve(id,plot);
+      const address=held??plots.claim(id,plot);
       if(address===null || (held!==null && plot!==undefined && plot!==held)){
         db.exec('ROLLBACK');
-        return res.status(409).json({error:held===null?'That plot is no longer available. Choose another square.':'This square already has a fixed address.'});
+        return res.status(409).json({error:held!==null?'This square already has a fixed address.':
+          plot===undefined?'Every plot is reserved right now. Check back after the next approvals.':
+          'That plot is already taken. Choose another open square.'});
       }
       if(d.building===undefined)d.building=currentDesign.building;
       d.businessDetails??=currentDesign.businessDetails;
@@ -197,8 +199,8 @@ export function registerSquares(app,db,session,plots,tiles) {
     const next={...prior,...edit.data};
     db.exec('BEGIN IMMEDIATE');
     try{
-      tiles.attach(row.room);
-      const slot=row.slot??plots.approvalSlot(row.room,true);
+      const slot=row.slot??plots.approvalSlot(row.room);
+      tiles.place(row.room,slot);
       publish(row,next);
       db.prepare('UPDATE drafts SET slot=? WHERE id=?').run(slot,row.room);
       db.prepare('DELETE FROM room_feedback WHERE room=?').run(row.room);

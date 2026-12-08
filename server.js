@@ -186,7 +186,7 @@ app.use((req,res,next)=>{
   next();
 });
 app.use(express.json({limit:'6mb'}));
-const plots=createPlots(db), tiles=createRoomTiles(db);
+const tiles=createRoomTiles(db), plots=createPlots(db,tiles);
 app.get('/api/plots',(req,res)=>res.json(plots.list()));
 const people=new Map();
 app.post('/api/presence',(req,res)=>{
@@ -387,9 +387,8 @@ app.post('/api/admin/approve/:id',(req,res)=>{
   try {
     row=db.prepare('SELECT * FROM drafts WHERE id=?').get(req.params.id);
     if(row?.slot===null){
-      const isSquare=Boolean(db.prepare('SELECT 1 FROM squares WHERE room=?').get(row.id));
-      tiles.attach(row.id);
-      row.slot=plots.approvalSlot(row.id,isSquare);
+      row.slot=plots.approvalSlot(row.id);
+      tiles.place(row.id,row.slot);
       db.prepare('UPDATE drafts SET slot=? WHERE id=?').run(row.slot,row.id);
     }
     if(row){

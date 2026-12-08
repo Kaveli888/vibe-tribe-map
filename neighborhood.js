@@ -30,7 +30,8 @@ export function registerNeighborhood(app,db,plots,session,payload,tiles) {
       demos.push({id,slot,name,type,owner:name,story,work:story,url,storefront,action:'Visit '+name+' ↗'});
     }
     for(const room of [...starterRooms,...featuredRooms,...demos])tiles.attach(room.id);
-    for(const {id} of db.prepare('SELECT id FROM drafts WHERE slot IS NOT NULL ORDER BY slot').all())tiles.attach(id);
+    // Published rooms sit on their address's map square, which also moves rooms placed before addresses had squares.
+    for(const {id,slot} of db.prepare('SELECT id,slot FROM drafts WHERE slot IS NOT NULL ORDER BY slot').all())tiles.place(id,slot);
     db.exec('COMMIT');
   } catch(error) {db.exec('ROLLBACK');throw error;}
   const fixed=new Set([...starterRooms,...featuredRooms,...demos].filter(room=>room.id!=='tribe-center').map(room=>room.id));

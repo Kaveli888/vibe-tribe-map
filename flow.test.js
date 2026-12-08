@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import {plotTile} from './assets/plot-grid.js';
 
 test('MCP member drafts stay private until an authenticated, idempotent approval', async()=>{
   const dir=await mkdtemp(join(tmpdir(),'vibe-rooms-'));
@@ -43,7 +44,10 @@ test('MCP member drafts stay private until an authenticated, idempotent approval
     assert.deepEqual(second.links,creatorProfile.links);
     await Promise.all([draft.id,draft.id,second.id].map(id=>api('/api/admin/approve/'+id,admin,{})));
     const published=await (await api('/api/rooms')).json();
-    assert.deepEqual(published.map(r=>r.slot),[0,1]);assert.equal(published[0].status,'Published');
+    // Agent rooms take the open addresses nearest the plaza, and each sits on its address's map square.
+    assert.deepEqual(published.map(r=>r.slot),[3,4]);assert.equal(published[0].status,'Published');
+    const tiles=(await (await api('/api/neighborhood')).json()).tiles;
+    for(const room of published)assert.deepEqual(tiles.find(tile=>tile.room===room.id),{room:room.id,...plotTile(room.slot)});
     const studio=published.find(room=>room.id===second.id);
     assert.equal(studio.creatorHandle,creatorProfile.creatorHandle);
     assert.deepEqual(studio.links,creatorProfile.links);

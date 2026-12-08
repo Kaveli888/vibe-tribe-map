@@ -35,10 +35,12 @@ const building=()=>fields.buildMode.value==='custom'?{shape:fields.shape.value,f
 async function choosePlot(preferred){
   const picker=$('plot');
   const plots=await api('plots');
-  picker.replaceChildren(new Option('Choose an available square',''));
+  picker.replaceChildren(new Option('Choose an open square',''));
   for(const {slot,available} of plots)if(available)picker.add(new Option('Plot '+plotLabel(slot),slot));
-  if(plots.some(p=>p.available&&p.slot===preferred))picker.value=preferred;
-  else if(Number.isSafeInteger(preferred)&&preferred>0)notice('Plot '+plotLabel(preferred)+' is already reserved. Choose another square.');
+  const wanted=plots.find(p=>p.slot===preferred);
+  if(wanted?.available)picker.value=preferred;
+  else if(wanted)notice('Plot '+plotLabel(preferred)+' is already reserved. Choose another square.');
+  else if(!plots.some(p=>p.available))notice('Every plot is reserved right now. Check back after the next approvals.');
 }
 
 function preview(){
@@ -100,7 +102,7 @@ async function editor(){
       const {id,slot,plot,reviewDue}=await api('member/square','PUT',d);mediaEditor.saved(extras);saved(id,slot,plot,reviewDue);preview();
       notice(reviewDue?'Saved. Your building is in the review queue.':'Square updated.');
     }catch(err){
-      if(heldPlot===null && err.message.includes('no longer available'))await choosePlot(null).catch(()=>{});
+      if(heldPlot===null && /taken|reserved/.test(err.message))await choosePlot(null).catch(()=>{});
       notice(err.message);
     }finally{$('save').disabled=false}
   };
