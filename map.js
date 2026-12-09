@@ -237,20 +237,32 @@ function paint() {
   world.style.setProperty('--inv',1/s);
   world.classList.toggle('atlas-distant',s<.26);
 }
+// The painting is 2508 px across (a 2× AI upscale of the original 1254 px art).
+// Past about 2.5× its own size it turns soft, so the illustrated view stops zooming there.
+const artMaxScale=2.5*Number(artwork.getAttribute('width'))/(artBounds.right-artBounds.left);
+const maxScale=()=>mapView==='art'?Math.max(fitScale,artMaxScale):Math.max(2.5,fitScale*3);
+// Fit the whole map into the space between the toolbar and the zoom controls.
+function clearArea() {
+  const box=map.getBoundingClientRect(),edge=selector=>map.querySelector(selector)?.getBoundingClientRect();
+  const toolbar=edge('.map-top'),controls=edge('.map-bottom');
+  const top=toolbar?.height?Math.max(0,toolbar.bottom-box.top)+14:52;
+  const bottom=controls?.height?Math.max(0,box.bottom-controls.top)+14:52;
+  return {top,height:Math.max(80,box.height-top-bottom)};
+}
 function frame(room) {
-  const w = map.clientWidth, h = map.clientHeight;
+  const w = map.clientWidth, h = map.clientHeight, clear=clearArea();
   const limits=mapView==='growth'?growth.bounds:showingAddresses?bounds:artBounds;
-  fitScale = Math.max(.045,Math.min((w-18)/(limits.right-limits.left),(h-105)/(limits.bottom-limits.top)));
+  fitScale = Math.max(.045,Math.min((w-28)/(limits.right-limits.left),clear.height/(limits.bottom-limits.top)));
   const site=room?(mapView==='growth'?growth.sites.get(room.id):showingAddresses?addressRoomSite(room):illustratedLandmark(room)):overviewSite;
   const districtScale=showingAddresses&&!fitEntireMap&&w<680
     ?Math.max(fitScale,Math.min(w/1450,(h-105)/2600)):fitScale;
-  camera.scale = site ? Math.max(.12,Math.min(w*.86/site.width,(h-105)/site.height,2)) : districtScale;
+  camera.scale = site ? Math.max(.12,Math.min(w*.86/site.width,(h-105)/site.height,2,maxScale())) : districtScale;
   camera.x = w/2 - (site ? site.left+site.width/2 : (limits.right+limits.left)/2)*camera.scale;
-  camera.y = h/2 - (site ? site.top+site.height/2 : (limits.top+limits.bottom)/2-17)*camera.scale;
+  camera.y = site ? h/2 - (site.top+site.height/2)*camera.scale : clear.top+clear.height/2 - (limits.top+limits.bottom)/2*camera.scale;
   paint();
 }
 function zoomAt(x,y,factor) {
-  const next = clamp(camera.scale*factor,fitScale*.75,Math.max(2.5,fitScale*3));
+  const next = clamp(camera.scale*factor,fitScale*.75,maxScale());
   const ratio = next/camera.scale;
   camera.x = x-(x-camera.x)*ratio; camera.y = y-(y-camera.y)*ratio;
   camera.scale = next; paint();
